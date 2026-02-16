@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Greg Bush — Rana Junaid | GenAI Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:rgba(235,16,0,.12)}
+body{font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#222}
+a{text-decoration:none;cursor:pointer}
+
+.nav{position:sticky;top:0;z-index:1000;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#fff;border-bottom:1px solid #E8E8E8;transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.nav-left{display:flex;align-items:center;gap:28px}
+.nav-item{color:#222;font-size:14px;display:flex;align-items:center;gap:4px;transition:color .2s}
+.nav-item:hover{color:#EB1000}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-cta{border:1.5px solid #222;border-radius:20px;padding:5px 16px;font-size:14px;color:#222;font-weight:500;transition:all .2s}
+.nav-cta:hover{background:#222;color:#fff}
+
+.hero{position:relative;overflow:hidden;background:#F5F5F5;padding:60px 24px 24px}
+.hero-content{position:relative;max-width:720px;margin:0 auto;text-align:center;opacity:0;transform:translateY(30px);animation:fadeUp .8s cubic-bezier(.22,1,.36,1) .1s forwards}
+.hero h1{font-size:52px;font-weight:700;line-height:1.12;margin-bottom:8px;letter-spacing:-.5px}
+.hero h1 .red{color:#EB1000}
+.hero h2{font-size:36px;font-weight:700;line-height:1.15;margin-bottom:28px;letter-spacing:-.3px}
+.search-bar{max-width:600px;margin:0 auto 20px;background:#fff;border-radius:28px;border:1.5px solid #D0D0D0;display:flex;align-items:center;padding:0 20px;box-shadow:0 2px 12px rgba(0,0,0,.05);transition:border-color .2s,box-shadow .2s;cursor:pointer}
+.search-bar:hover{border-color:#FF8A00;box-shadow:0 2px 16px rgba(235,16,0,.08)}
+.search-bar input{flex:1;border:none;outline:none;font-size:16px;padding:15px 0;background:transparent;color:#222;font-family:inherit;pointer-events:none;cursor:pointer}
+.search-bar input::placeholder{color:#999}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:680px;margin:0 auto;opacity:0;transform:translateY(12px);animation:fadeUp .8s cubic-bezier(.22,1,.36,1) .35s forwards}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #E8E8E8;border-radius:20px;padding:8px 16px;font-size:13px;color:#222;transition:all .2s;font-family:inherit}
+.pill:hover{border-color:#bbb;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.hero-disc{font-size:11px;color:#8A8A8A;margin-top:20px;line-height:1.5;text-align:center;max-width:620px;margin-left:auto;margin-right:auto}
+.hero-disc a{color:#8A8A8A;text-decoration:underline}
+.sparkle{position:absolute;animation:sparkleFloat 3s ease-in-out infinite alternate;opacity:.55}
+.blob{position:absolute;border-radius:50%;filter:blur(10px)}
+
+.section{padding:24px 32px 0;max-width:1400px;margin:0 auto}
+.section.bot{padding:0 32px 32px}
+.section + .section{padding-top:32px}
+.pgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.cd{background:#1B1B1B;border-radius:12px;position:relative;overflow:hidden;transition:transform .3s;display:block;color:#fff}
+.cd:hover{transform:translateY(-2px)}
+.cd-in{position:relative;z-index:1;padding:40px}
+.cd h3{font-size:26px;font-weight:700;margin-bottom:10px}
+.cd p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:20px}
+.cd.sm{padding:32px 28px}
+.cd.sm h3{font-size:20px}
+.bow{display:inline-block;border:1.5px solid #fff;border-radius:20px;padding:8px 22px;color:#fff;font-size:14px;font-weight:500;transition:all .2s}
+.cd:hover .bow{background:#fff;color:#1B1B1B}
+.bow.sm{padding:7px 18px;font-size:13px}
+.cblob{position:absolute;border-radius:50%}
+
+.mg{display:grid;grid-template-columns:1fr 1fr 340px;gap:20px;padding-top:24px}
+.mc{background:#1B1B1B;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s;color:#fff}
+.mc:hover{transform:translateY(-2px)}
+.mch{padding:30px 30px 16px}
+.mch .lb{font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:2px;text-transform:uppercase}
+.mch h3{font-size:24px;font-weight:700;margin:8px 0;line-height:1.2}
+.mch p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:14px}
+.mch .ul{color:#fff;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.aviz{flex:1;min-height:200px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1a2e,#16213e)}
+.anode{position:absolute;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;animation:nodeFloat 4s ease-in-out infinite alternate}
+.aviz svg{position:absolute;inset:0;width:100%;height:100%}
+.cviz{flex:1;min-height:200px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0a1628,#1a1a2e);padding:16px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.cmsg{max-width:85%;border-radius:12px;padding:8px 14px;font-size:12px;color:rgba(255,255,255,.8);line-height:1.4;opacity:0;animation:fadeUp .5s ease forwards}
+.sb{display:flex;flex-direction:column;gap:20px}
+.sc{background:#fff;border-radius:12px;padding:24px 22px;border:1px solid #E8E8E8}
+.sc h4{font-size:17px;font-weight:700;color:#222;margin-bottom:14px}
+.sl{display:block;padding:10px 0;transition:padding-left .2s}
+.sl:hover{padding-left:4px}
+.sl .t{font-size:14px;font-weight:600;color:#222}
+.sl .s{font-size:12px;color:#8A8A8A;margin-top:2px}
+.sl+.sl{border-top:1px solid #E8E8E8}
+.ti{font-size:14px;color:#0D66D0;padding:4px 0;display:block}
+.ql{display:block;font-size:14px;color:#0D66D0;padding:3px 0}
+.ql:hover{text-decoration:underline}
+
+.bg{display:grid;grid-template-columns:1fr 1fr 340px;gap:20px;margin-top:24px}
+.ticons{padding:8px 30px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tico{border-radius:10px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .2s}
+.tico:hover{transform:scale(1.05)}
+.tico .em{font-size:22px}
+.tico .ll{font-size:10px;font-weight:700;color:#fff}
+.wi{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border-radius:10px;padding:11px 14px;color:rgba(255,255,255,.7)}
+.wi .em{font-size:18px}
+.wi .tx{font-size:13px;font-weight:500}
+.ns{background:#EB1000;border-radius:12px;padding:26px 22px}
+.ns h4{font-size:16px;font-weight:700;color:#fff;margin-bottom:20px}
+.ni{padding:14px 0;display:block;color:#fff}
+.ni+.ni{border-top:1px solid rgba(255,255,255,.2)}
+.ni h5{font-size:15px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.ni p{font-size:12px;color:rgba(255,255,255,.75);margin-bottom:8px;line-height:1.5}
+.ni .rs{font-size:13px;text-decoration:underline;text-underline-offset:2px;font-weight:500}
+
+.ft{border-top:1px solid #E8E8E8;padding:36px 32px 20px;max-width:1400px;margin:0 auto}
+.ftc{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-bottom:36px}
+.ftcl h5{font-size:14px;font-weight:700;color:#222;margin-bottom:12px}
+.ftcl a{display:block;font-size:13px;color:#8A8A8A;padding:3px 0;transition:color .2s}
+.ftcl a:hover{color:#222}
+.ftb{border-top:1px solid #E8E8E8;padding-top:16px;display:flex;justify-content:space-between;align-items:center}
+.ftbl{display:flex;align-items:center;gap:8px;font-size:12px;color:#8A8A8A}
+.ftbr{display:flex;gap:14px;font-size:12px}
+.ftbr a{color:#8A8A8A}
+.ftbr a:hover{color:#222}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sparkleFloat{0%{transform:translateY(0) scale(1);opacity:.45}100%{transform:translateY(-8px) scale(1.12);opacity:.75}}
+@keyframes nodeFloat{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+@media(max-width:1100px){.mg,.bg{grid-template-columns:1fr 1fr}.sb,.ns{grid-column:span 2}.ftc{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.nav-item{display:none!important}.hero h1{font-size:36px}.hero h2{font-size:26px}.pgrid,.mg,.bg{grid-template-columns:1fr}.sb,.ns{grid-column:span 1}.ftc{grid-template-columns:repeat(2,1fr)}.ftb{flex-direction:column;gap:10px;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+  <div class="nav-left">
+    <a href="https://ranajunaid.com/" target="_blank"><svg width="30" height="26" viewBox="0 0 30 26" fill="none"><path d="M11.5 0H0L11.5 26V0Z" fill="#EB1000"/><path d="M18.5 0H30L18.5 26V0Z" fill="#EB1000"/><path d="M15 9.5L21 26H17L14.5 19.5H9L15 9.5Z" fill="#EB1000"/></svg></a>
+    <a href="https://ranajunaid.com/" target="_blank" class="nav-item">GenAI &amp; Applied Science <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    <a href="https://ranajunaid.com/" target="_blank" class="nav-item">Machine Learning <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    <a href="https://ranajunaid.com/" target="_blank" class="nav-item">Products &amp; Impact <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    <a href="https://ranajunaid.com/" target="_blank" class="nav-item">Why Adobe Firefly <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.2"/></svg></a>
+  </div>
+  <div class="nav-right">
+    <a href="https://calendly.com/ranaajunaid01/let-s-talk-product" target="_blank" class="nav-cta">Let's Talk</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="blob" style="top:-40px;left:-80px;width:340px;height:340px;background:radial-gradient(circle,rgba(235,16,0,.1),rgba(255,107,0,.06) 40%,transparent 70%)"></div>
+  <div class="blob" style="top:60px;left:40px;width:200px;height:200px;background:radial-gradient(circle,rgba(13,102,214,.08),transparent 70%);filter:blur(8px)"></div>
+  <div style="position:absolute;top:20px;left:140px;width:70px;height:70px;background:linear-gradient(135deg,#4CAF50,#81C784);border-radius:30% 70% 50% 50%;opacity:.2;filter:blur(3px)"></div>
+  <div class="blob" style="top:-20px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(92,92,224,.08),rgba(255,107,0,.04) 50%,transparent 70%)"></div>
+  <div class="blob" style="top:80px;right:20px;width:160px;height:160px;background:radial-gradient(circle,rgba(235,16,0,.06),transparent 70%);filter:blur(6px)"></div>
+  <div style="position:absolute;top:50px;right:120px;width:50px;height:50px;background:linear-gradient(135deg,#FF6B00,#FFC107);border-radius:50% 30% 60% 40%;opacity:.18;filter:blur(3px)"></div>
+  <svg class="sparkle" style="top:8%;left:5%;animation-delay:0s" width="18" height="18" viewBox="0 0 24 24" fill="#FF6B00"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>
+  <svg class="sparkle" style="top:12%;left:22%;animation-delay:.5s" width="12" height="12" viewBox="0 0 24 24" fill="#0D66D0"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>
+  <svg class="sparkle" style="top:6%;right:15%;animation-delay:1s" width="20" height="20" viewBox="0 0 24 24" fill="#0D66D0"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>
+  <svg class="sparkle" style="top:18%;right:8%;animation-delay:.3s" width="14" height="14" viewBox="0 0 24 24" fill="#5C5CE0"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>
+  <svg class="sparkle" style="top:25%;left:8%;animation-delay:.7s" width="10" height="10" viewBox="0 0 24 24" fill="#0D66D0"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>
+  <svg class="sparkle" style="top:15%;left:45%;animation-delay:1.2s" width="8" height="8" viewBox="0 0 24 24" fill="#FF6B00"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>
+
+  <div class="hero-content">
+    <h1>Hi <span class="red">Greg Bush</span>,</h1>
+    <h2>meet your next GenAI Product Manager.</h2>
+    <a href="https://ranajunaid.com/" target="_blank" style="display:block">
+      <div class="search-bar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-right:12px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="url(#aiG)"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><defs><linearGradient id="aiG" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#EB1000"/><stop offset="1" stop-color="#FF6B00"/></linearGradient></defs></svg>
+        <input type="text" placeholder="Ask about my GenAI & Applied Science product experience" readonly/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;opacity:.35"><path d="M5 12H19M13 6L19 12L13 18" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+    <div class="pills">
+      <a href="https://ranajunaid.com/" target="_blank" class="pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="#EB1000"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>What AI products have you shipped?</a>
+      <a href="https://ranajunaid.com/" target="_blank" class="pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="#EB1000"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>How do you drive GenAI product strategy?</a>
+      <a href="https://ranajunaid.com/" target="_blank" class="pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="#EB1000"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>Tell me about your ML product roadmaps</a>
+      <a href="https://ranajunaid.com/" target="_blank" class="pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="#EB1000"><path d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"/></svg>What's your approach to AI-first experiences?</a>
+    </div>
+    <p class="hero-disc">Personalized portfolio for Greg Bush — Applied Science &amp; Machine Learning, Adobe Firefly.<br>All details represent real capabilities. <a href="https://ranajunaid.com/" target="_blank">Full portfolio</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="pgrid">
+    <a href="https://ranajunaid.com/" target="_blank" class="cd" style="min-height:260px">
+      <div class="cd-in">
+        <h3>GenAI Product Manager.</h3>
+        <p style="max-width:420px">Defining product vision, driving roadmaps, and shipping AI-powered experiences at scale — from 0→1 ideation to billions of users across enterprise platforms.</p>
+        <span class="bow">See my work</span>
+      </div>
+      <div class="cblob" style="bottom:-30px;right:-30px;width:240px;height:240px;background:radial-gradient(circle,rgba(235,16,0,.2),transparent 70%)"></div>
+      <div style="position:absolute;bottom:20px;right:40px;width:180px;height:180px;background:linear-gradient(135deg,rgba(255,107,0,.25),rgba(92,92,224,.15));border-radius:30% 70% 60% 40%;filter:blur(6px)"></div>
+    </a>
+    <a href="https://ranajunaid.com/" target="_blank" class="cd sm">
+      <h3>Applied Science &amp; ML Products.</h3>
+      <p>Translating complex ML capabilities into user-centric products — stakeholder alignment, GTM strategy, and data-driven iteration for Adobe Firefly.</p>
+      <span class="bow sm">Learn more</span>
+      <div class="cblob" style="bottom:-20px;right:-20px;width:140px;height:140px;background:radial-gradient(circle,rgba(13,102,214,.2),transparent 70%)"></div>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="mg">
+    <a href="https://ranajunaid.com/" target="_blank" class="mc">
+      <div class="mch"><div class="lb">GENAI &amp; APPLIED SCIENCE</div><h3>Vision to launch. Zero to millions.</h3><p>Defining and shipping GenAI products — agentic workflows, autonomous experiences, and intelligent automation for platforms like Adobe Firefly.</p><span class="ul">See products</span></div>
+      <div class="aviz">
+        <div class="anode" style="top:18%;left:14%;background:radial-gradient(circle,rgba(235,16,0,.35),rgba(235,16,0,.1));border:2px solid rgba(235,16,0,.5);animation-delay:0s">Vision</div>
+        <div class="anode" style="top:48%;left:48%;background:radial-gradient(circle,rgba(13,102,214,.35),rgba(13,102,214,.1));border:2px solid rgba(13,102,214,.5);animation-delay:.4s">Strategy</div>
+        <div class="anode" style="top:22%;left:68%;background:radial-gradient(circle,rgba(92,92,224,.35),rgba(92,92,224,.1));border:2px solid rgba(92,92,224,.5);animation-delay:.8s">Research</div>
+        <div class="anode" style="top:64%;left:22%;background:radial-gradient(circle,rgba(255,107,0,.35),rgba(255,107,0,.1));border:2px solid rgba(255,107,0,.5);animation-delay:1.2s">Ship</div>
+        <div class="anode" style="top:68%;left:70%;background:radial-gradient(circle,rgba(76,175,80,.35),rgba(76,175,80,.1));border:2px solid rgba(76,175,80,.5);animation-delay:1.6s">Scale</div>
+        <svg><line x1="17%" y1="26%" x2="51%" y2="52%" stroke="rgba(235,16,0,.15)" stroke-width="1" stroke-dasharray="4"/><line x1="52%" y1="52%" x2="71%" y2="28%" stroke="rgba(13,102,214,.15)" stroke-width="1" stroke-dasharray="4"/><line x1="26%" y1="68%" x2="51%" y2="52%" stroke="rgba(255,107,0,.15)" stroke-width="1" stroke-dasharray="4"/><line x1="52%" y1="52%" x2="73%" y2="72%" stroke="rgba(76,175,80,.15)" stroke-width="1" stroke-dasharray="4"/></svg>
+      </div>
+    </a>
+    <a href="https://ranajunaid.com/" target="_blank" class="mc">
+      <div class="mch"><div class="lb">ML PRODUCT STRATEGY</div><h3>Data-driven. User-obsessed.</h3><p>Turning ML and GenAI capabilities into products people love — roadmapping, prioritization, and rapid iteration with measurable impact.</p><span class="ul">Explore work</span></div>
+      <div class="cviz">
+        <div class="cmsg" style="align-self:flex-end;background:rgba(13,102,214,.18);border:1px solid rgba(13,102,214,.25);animation-delay:0s">Define AI personalization MVP for 50M users</div>
+        <div class="cmsg" style="align-self:flex-start;background:rgba(235,16,0,.1);border:1px solid rgba(235,16,0,.18);animation-delay:.12s">Shipped v1 — adoption up 40% in 2 weeks ✓</div>
+        <div class="cmsg" style="align-self:flex-end;background:rgba(92,92,224,.12);border:1px solid rgba(92,92,224,.2);animation-delay:.24s">Expand to multi-modal: image + text + voice</div>
+        <div class="cmsg" style="align-self:flex-start;background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.18);animation-delay:.36s">A/B test winner: +23% engagement, shipping now ✓</div>
+      </div>
+    </a>
+    <div class="sb">
+      <div class="sc">
+        <h4>Product Expertise</h4>
+        <a href="https://ranajunaid.com/" target="_blank" class="sl"><div class="t">AI Product Strategy</div><div class="s">0→1, Roadmapping, GTM</div></a>
+        <a href="https://ranajunaid.com/" target="_blank" class="sl"><div class="t">Agentic AI Products</div><div class="s">Multi-agent UX, Autonomous Workflows</div></a>
+        <a href="https://ranajunaid.com/" target="_blank" class="sl"><div class="t">GenAI Experiences</div><div class="s">RAG, Personalization, Content at Scale</div></a>
+      </div>
+      <div class="sc">
+        <h4>Domain Knowledge</h4>
+        <a href="https://ranajunaid.com/" target="_blank" class="ti">LLMs, RAG, Multi-Agent Systems</a>
+        <a href="https://ranajunaid.com/" target="_blank" class="ti">Data Analytics &amp; Experimentation</a>
+        <a href="https://ranajunaid.com/" target="_blank" class="ti">Enterprise SaaS &amp; Cloud Platforms</a>
+        <h4 style="margin-top:18px">Quick Links</h4>
+        <a href="https://ranajunaid.com/" target="_blank" class="ql">View full portfolio</a>
+        <a href="https://calendly.com/ranaajunaid01/let-s-talk-product" target="_blank" class="ql">Schedule a call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bot">
+  <div class="bg">
+    <a href="https://ranajunaid.com/" target="_blank" class="mc">
+      <div class="mch"><div class="lb">PRODUCTS &amp; IMPACT</div><h3 style="font-size:22px">Shipped products. Measurable results.</h3><p>AI-powered products launched, scaled, and iterated — with real business outcomes and user love.</p><span class="ul">View all products</span></div>
+      <div class="ticons">
+        <div class="tico" style="background:linear-gradient(135deg,#EB1000,#FF6B00)"><span class="em">🎯</span><span class="ll">Strategy</span></div>
+        <div class="tico" style="background:linear-gradient(135deg,#0D66D0,#5C5CE0)"><span class="em">📊</span><span class="ll">Analytics</span></div>
+        <div class="tico" style="background:linear-gradient(135deg,#4CAF50,#81C784)"><span class="em">🧠</span><span class="ll">GenAI</span></div>
+        <div class="tico" style="background:linear-gradient(135deg,#FF6B00,#FFC107)"><span class="em">🤖</span><span class="ll">Agents</span></div>
+        <div class="tico" style="background:linear-gradient(135deg,#E91E63,#F06292)"><span class="em">🚀</span><span class="ll">Launch</span></div>
+        <div class="tico" style="background:linear-gradient(135deg,#326CE5,#64B5F6)"><span class="em">📈</span><span class="ll">Growth</span></div>
+        <div class="tico" style="background:linear-gradient(135deg,#9C27B0,#CE93D8)"><span class="em">🔬</span><span class="ll">Research</span></div>
+        <div class="tico" style="background:linear-gradient(135deg,#FF5722,#FF8A65)"><span class="em">⚡</span><span class="ll">Iterate</span></div>
+      </div>
+    </a>
+    <div class="mc" style="position:relative">
+      <div class="mch"><div class="lb">WHY ADOBE FIREFLY</div><h3 style="font-size:22px">The perfect alignment.</h3><p>Your team builds the best GenAI and Applied Science talent for Adobe Firefly. I bring 8+ years of shipping AI products at scale.</p><a href="https://calendly.com/ranaajunaid01/let-s-talk-product" target="_blank" class="ul">Let's talk</a></div>
+      <div style="padding:0 30px 30px;display:flex;flex-direction:column;gap:10px">
+        <a href="https://ranajunaid.com/" target="_blank" class="wi" style="text-decoration:none"><span class="em">🚀</span><span class="tx">Startup speed, enterprise scale</span></a>
+        <a href="https://ranajunaid.com/" target="_blank" class="wi" style="text-decoration:none"><span class="em">🌍</span><span class="tx">Impact billions through Adobe Firefly</span></a>
+        <a href="https://ranajunaid.com/" target="_blank" class="wi" style="text-decoration:none"><span class="em">🧠</span><span class="tx">GenAI + Applied Science product thinking</span></a>
+        <a href="https://ranajunaid.com/" target="_blank" class="wi" style="text-decoration:none"><span class="em">🔗</span><span class="tx">ML-powered experiences — my core expertise</span></a>
+      </div>
+      <div style="position:absolute;bottom:-30px;right:-30px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,107,0,.12),transparent 70%);border-radius:50%"></div>
+    </div>
+    <div class="ns">
+      <h4>Why I'm the right fit</h4>
+      <a href="https://ranajunaid.com/" target="_blank" class="ni"><h5>Shipped AI products from 0→1 to millions of users.</h5><p>Product vision, cross-functional execution, and data-driven iteration — proven at scale.</p><span class="rs">Read the story</span></a>
+      <a href="https://ranajunaid.com/" target="_blank" class="ni"><h5>Rapid delivery is my default mode.</h5><p>Ship fast, learn from users, iterate relentlessly. Built for GenAI and Applied Science teams.</p><span class="rs">Read the story</span></a>
+      <a href="https://ranajunaid.com/" target="_blank" class="ni"><h5>Obsessed with AI-powered user experiences.</h5><p>From agentic workflows to GenAI personalization — I define and ship what users love.</p><span class="rs">Read the story</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="ftc">
+    <div class="ftcl"><h5>GenAI Products</h5><a href="https://ranajunaid.com/" target="_blank">Multi-Agent Experiences</a><a href="https://ranajunaid.com/" target="_blank">Autonomous Workflows</a><a href="https://ranajunaid.com/" target="_blank">AI-Powered Personalization</a><a href="https://ranajunaid.com/" target="_blank">Intelligent Automation</a><a href="https://ranajunaid.com/" target="_blank">Conversational AI</a></div>
+    <div class="ftcl"><h5>Applied Science &amp; ML</h5><a href="https://ranajunaid.com/" target="_blank">Product Roadmapping</a><a href="https://ranajunaid.com/" target="_blank">0→1 Product Development</a><a href="https://ranajunaid.com/" target="_blank">Data-Driven Prioritization</a><a href="https://ranajunaid.com/" target="_blank">GTM Strategy</a><a href="https://ranajunaid.com/" target="_blank">Stakeholder Alignment</a></div>
+    <div class="ftcl"><h5>Domain Knowledge</h5><a href="https://ranajunaid.com/" target="_blank">LLMs &amp; Foundation Models</a><a href="https://ranajunaid.com/" target="_blank">RAG &amp; Knowledge Systems</a><a href="https://ranajunaid.com/" target="_blank">Enterprise SaaS</a><a href="https://ranajunaid.com/" target="_blank">Experimentation &amp; Analytics</a><a href="https://ranajunaid.com/" target="_blank">Cloud Platforms</a></div>
+    <div class="ftcl"><h5>Connect</h5><a href="https://calendly.com/ranaajunaid01/let-s-talk-product" target="_blank">Schedule a Call</a><a href="https://ranajunaid.com/" target="_blank">Full Portfolio</a><a href="https://ranajunaid.com/" target="_blank">LinkedIn</a><a href="https://ranajunaid.com/" target="_blank">GitHub</a></div>
+    <div class="ftcl"><h5>About</h5><a href="https://ranajunaid.com/" target="_blank">#AdobeLife</a><a href="https://ranajunaid.com/" target="_blank">#GenAI</a><a href="https://ranajunaid.com/" target="_blank">#AdobeFirefly</a><a href="https://ranajunaid.com/" target="_blank">San Jose, CA</a></div>
+  </div>
+  <div class="ftb">
+    <div class="ftbl"><svg width="18" height="16" viewBox="0 0 30 26" fill="none"><path d="M11.5 0H0L11.5 26V0Z" fill="#EB1000"/><path d="M18.5 0H30L18.5 26V0Z" fill="#EB1000"/><path d="M15 9.5L21 26H17L14.5 19.5H9L15 9.5Z" fill="#EB1000"/></svg> Personalized portfolio for Greg Bush — Not affiliated with Adobe, Inc.</div>
+    <div class="ftbr"><a href="https://ranajunaid.com/" target="_blank">Portfolio</a><span style="color:#8A8A8A">·</span><a href="https://calendly.com/ranaajunaid01/let-s-talk-product" target="_blank">Schedule Call</a></div>
+  </div>
+</footer>
+
+<script>window.addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>10)})</script>
+</body>
+</html>
